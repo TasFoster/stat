@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цифровой эксперт НПБ — Минздрав · экспертиза ответов гражданам</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%232C4A66'/%3E%3Crect x='4' y='4' width='24' height='24' rx='2' fill='none' stroke='%23A9B6C4' stroke-width='1'/%3E%3Cpath d='M13.5 8h5v4.5H23v5h-4.5V22h-5v-4.5H9v-5h4.5z' fill='%23F5F8FB'/%3E%3C/svg%3E" />
+
+  <!-- diff-match-patch (CommonJS-сборка): заглушка module снимает ошибку в браузере -->
+  <script>var module = {};</script>
+  <script src="https://cdn.jsdelivr.net/npm/diff-match-patch@1.0.5/index.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ═══════ THEME TOGGLE ═══════ -->
+<button class="theme-btn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">
+  <i class="fas fa-moon" id="themeIcon"></i>
+</button>
+
+<!-- ═══════════════════════════════════════════════
+     СТРАНИЦА: ГЛАВНАЯ
+═══════════════════════════════════════════════ -->
+<div id="homePage" class="page active">
+
+  <!-- ───── ШАПКА ───── -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="7" y="7" width="26" height="26" rx="1.5" fill="none" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M16.5 11.5h7v5h5v7h-5v5h-7v-5h-5v-7h5z" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <strong>Цифровой эксперт</strong>
+          <small>нормативно-правовая база здравоохранения</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#how">Порядок работы</a>
+        <button class="btn btn-primary btn-sm" id="goToolNav">Рабочий стол <i class="fas fa-arrow-right-long"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ───── ГЕРОЙ ───── -->
+  <section class="hero" id="top">
+    <span class="hero-mark" aria-hidden="true">§</span>
+    <div class="hero-inner">
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-no">01</span> Система поддержки принятия решений · Минздрав РФ</p>
+        <h1 class="hero-title">
+          Ответ гражданину,<br />
+          <em>выверенный</em> до<br />
+          буквы&nbsp;закона.
+        </h1>
+        <p class="hero-sub">
+          RAG-поиск по базе нормативно-правовых актов и анализ моделью
+          DeepSeek. Система сверяет проект ответа с законами, проверяет
+          шифры МКБ-10 и контролирует, что закрыт каждый вопрос обращения.
+        </p>
+        <p class="hero-meta">ФЗ-323 · ФЗ-152 · ФЗ-59 · Приказ №917н · МКБ-10</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="goToolHero">
+            <i class="fas fa-feather-pointed"></i> Открыть рабочий стол
+          </button>
+          <a href="#how" class="btn btn-line btn-lg">Как это работает</a>
+        </div>
+        <dl class="ledger">
+          <div class="ledger-item">
+            <dt>70<span class="u">%</span></dt>
+            <dd>сокращение времени подготовки</dd>
+          </div>
+          <div class="ledger-item">
+            <dt>27</dt>
+            <dd>документов в базе НПА</dd>
+          </div>
+          <div class="ledger-item">
+            <dt>3<span class="u">этапа</span></dt>
+            <dd>RAG · DeepSeek · вердикт</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- образец дела — размеченный документ -->
+      <figure class="specimen" aria-hidden="true">
+        <span class="reg-mark tl">✛</span>
+        <span class="reg-mark tr">✛</span>
+        <span class="reg-mark bl">✛</span>
+        <span class="reg-mark br">✛</span>
+        <div class="specimen-head">
+          <span>Проект ответа</span>
+          <span class="specimen-no">№&nbsp;04-1187</span>
+        </div>
+        <div class="specimen-body">
+          <div class="sp-row">
+            <p class="sp-text">Уважаемый Иван Иванович! Ваше обращение рассмотрено.</p>
+          </div>
+          <div class="sp-row flagged">
+            <p class="sp-text"><s>Согласно ФЗ-144 вы имеете право на лечение.</s></p>
+            <span class="sp-note">ст. 19 № 323-ФЗ</span>
+          </div>
+          <div class="sp-row flagged">
+            <p class="sp-text">Диагноз: гипертоническая болезнь, <s>код I20</s>.</p>
+            <span class="sp-note">код I10</span>
+          </div>
+          <div class="sp-row flagged">
+            <p class="sp-text sp-miss">Срок рассмотрения обращения не указан.</p>
+            <span class="sp-note">ст. 12 № 59-ФЗ</span>
+          </div>
+          <div class="sp-row"><span class="sp-ghost"></span></div>
+          <div class="sp-row"><span class="sp-ghost short"></span></div>
+        </div>
+        <div class="specimen-foot">RAG · DeepSeek · вердикт</div>
+        <div class="stamp">
+          <span class="stamp-top">Экспертиза НПБ</span>
+          <span class="stamp-num">3</span>
+          <span class="stamp-sub">замечания</span>
+        </div>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ───── ВОЗМОЖНОСТИ ───── -->
+  <section class="band" id="features">
+    <div class="band-inner">
+      <div class="section-head">
+        <p class="section-tag"><span>§ 01</span> Возможности</p>
+        <h2 class="section-title">Экспертиза проекта ответа по&nbsp;шести&nbsp;направлениям</h2>
+      </div>
+      <div class="feat-grid">
+        <article class="feat">
+          <div class="feat-top"><span class="feat-no">01</span><i class="fas fa-magnifying-glass"></i></div>
+          <h3>RAG-поиск по базе НПА</h3>
+          <p>Лексический ранкер BM25 находит релевантные нормы в базе: ФЗ-323, ФЗ-152, ФЗ-59, приказы Минздрава, коды МКБ-10.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-top"><span class="feat-no">02</span><i class="fas fa-list-check"></i></div>
+          <h3>Полнота ответа на обращение</h3>
+          <p>Система выделяет каждый вопрос гражданина и проверяет, что проект отвечает на него по существу — ст. 10 ФЗ-59.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-top"><span class="feat-no">03</span><i class="fas fa-scale-balanced"></i></div>
+          <h3>Юридическая точность</h3>
+          <p>Контроль ссылок на действующие законы и приказы. Автообнаружение несуществующих актов вроде «ФЗ-144».</p>
+        </article>
+        <article class="feat">
+          <div class="feat-top"><span class="feat-no">04</span><i class="fas fa-notes-medical"></i></div>
+          <h3>Контроль шифров МКБ-10</h3>
+          <p>Сверка кода диагноза с клиническим контекстом из базы знаний. Подсказка корректного шифра.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-top"><span class="feat-no">05</span><i class="fas fa-user-shield"></i></div>
+          <h3>Защита персональных данных</h3>
+          <p>Проверка соблюдения ФЗ-152: основания обработки и наличие корректной ссылки на согласие.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-top"><span class="feat-no">06</span><i class="fas fa-bolt"></i></div>
+          <h3>Вердикт за секунды</h3>
+          <p>Список замечаний со ссылками на нормы и выверенный текст с разметкой правок «до / после».</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── ПОРЯДОК РАБОТЫ ───── -->
+  <section class="band band-alt" id="how">
+    <div class="band-inner">
+      <div class="section-head">
+        <p class="section-tag"><span>§ 02</span> Порядок работы</p>
+        <h2 class="section-title">Три шага до выверенного ответа</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">01</span>
+          <div class="step-body">
+            <h3>Внести документы</h3>
+            <p>Вставьте обращение гражданина и проект ответа на него — или выберите готовый образец дела.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no">02</span>
+          <div class="step-body">
+            <h3>Запустить экспертизу</h3>
+            <p>RAG находит нормы в базе НПА, DeepSeek сверяет текст с базой и обращением гражданина.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no">03</span>
+          <div class="step-body">
+            <h3>Получить вердикт</h3>
+            <p>Замечания со ссылками на НПА и исправленный вариант с разметкой изменений «до / после».</p>
+          </div>
+        </li>
+      </ol>
+      <div class="how-cta">
+        <button class="btn btn-primary btn-lg" id="goToolHow">
+          <i class="fas fa-feather-pointed"></i> Перейти к экспертизе
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── ПОДВАЛ ───── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="7" y="7" width="26" height="26" rx="1.5" fill="none" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M16.5 11.5h7v5h5v7h-5v5h-7v-5h-5v-7h5z" fill="currentColor"/>
+        </svg>
+        <span>Цифровой эксперт нормативно-правовой базы</span>
+      </div>
+      <p class="footer-note">Система поддержки принятия решений Минздрава РФ · RAG + DeepSeek · прототип</p>
+      <p class="footer-refs">ФЗ-323 · ФЗ-152 · ФЗ-59 · Приказ №917н · МКБ-10</p>
+    </div>
+  </footer>
+
+</div><!-- /homePage -->
+
+<!-- ═══════════════════════════════════════════════
+     СТРАНИЦА: РАБОЧИЙ СТОЛ
+═══════════════════════════════════════════════ -->
+<div id="toolPage" class="page">
+
+  <!-- ───── ШАПКА РАБОЧЕГО СТОЛА ───── -->
+  <header class="tool-nav">
+    <button class="back-btn" id="backBtn">
+      <i class="fas fa-arrow-left-long"></i> Описание
+    </button>
+    <div class="tool-nav-title">
+      <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="35" height="35" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="7" y="7" width="26" height="26" rx="1.5" fill="none" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M16.5 11.5h7v5h5v7h-5v5h-7v-5h-5v-7h5z" fill="currentColor"/>
+      </svg>
+      <span>Рабочий стол эксперта</span>
+    </div>
+    <div class="tool-nav-tags">
+      <span class="tag">RAG</span>
+      <span class="tag">МКБ-10</span>
+      <span class="tag">DeepSeek</span>
+    </div>
+  </header>
+
+  <div class="tool-layout">
+
+    <!-- ═════ ОСНОВНАЯ КОЛОНКА ═════ -->
+    <main class="tool-main">
+
+      <!-- ── ВВОД: ОБРАЩЕНИЕ + ПРОЕКТ ОТВЕТА ── -->
+      <section class="sheet workbench">
+        <span class="reg-mark tl">✛</span>
+        <span class="reg-mark br">✛</span>
+        <header class="sheet-head">
+          <span class="sheet-tag">Дело · подготовка ответа</span>
+        </header>
+
+        <div class="field">
+          <label class="field-label" for="appealInput">
+            <span class="field-no">A</span> Обращение гражданина
+            <em>входящий документ</em>
+          </label>
+          <textarea id="appealInput" rows="5" placeholder="Вставьте текст обращения гражданина в Минздрав — система проверит, что ответ закрывает все его вопросы.&#10;&#10;Например: «Прошу разъяснить, имею ли я право на бесплатное лечение гипертонии и в какой срок будет рассмотрено моё обращение?»"></textarea>
+        </div>
+
+        <div class="field-divider"><span>на которое готовится ответ</span></div>
+
+        <div class="field">
+          <label class="field-label" for="answerInput">
+            <span class="field-no">B</span> Проект ответа гражданину
+            <em>исходящий документ</em>
+          </label>
+          <textarea id="answerInput" rows="8" placeholder="Введите или вставьте текст проекта ответа…&#10;&#10;Например: «Уважаемый Иван Иванович, в соответствии со ст. 19 ФЗ-323…»"></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="checkBtn">
+            <i class="fas fa-microscope"></i> Проверить
+          </button>
+          <button class="btn btn-ghost" id="clearBtn">
+            <i class="fas fa-eraser"></i> Очистить
+          </button>
+          <span class="kbd-hint"><kbd>Ctrl</kbd><kbd>Enter</kbd> — быстрая проверка</span>
+        </div>
+      </section>
+
+      <!-- ── РЕЗУЛЬТАТЫ ── -->
+      <div class="results-section hidden" id="resultsSection">
+
+        <!-- конвейер -->
+        <ol class="pipeline">
+          <li class="pl-step" id="stepRag" data-state="wait">
+            <span class="pl-no">I</span>
+            <span class="pl-ico"><i class="fas fa-magnifying-glass"></i></span>
+            <span class="pl-text"><b>RAG-поиск</b><small>по базе НПА</small></span>
+          </li>
+          <li class="pl-line" aria-hidden="true"></li>
+          <li class="pl-step" id="stepAi" data-state="wait">
+            <span class="pl-no">II</span>
+            <span class="pl-ico"><i class="fas fa-robot"></i></span>
+            <span class="pl-text"><b>Анализ DeepSeek</b><small>сверка с базой</small></span>
+          </li>
+          <li class="pl-line" aria-hidden="true"></li>
+          <li class="pl-step" id="stepResult" data-state="wait">
+            <span class="pl-no">III</span>
+            <span class="pl-ico"><i class="fas fa-stamp"></i></span>
+            <span class="pl-text"><b>Вердикт</b><small>выверенный текст</small></span>
+          </li>
+        </ol>
+
+        <!-- RAG-выдача -->
+        <section class="sheet">
+          <header class="card-head">
+            <h2><span class="card-glyph">¶</span> RAG-поиск по базе НПА</h2>
+            <span class="card-hint" id="ragMeta"></span>
+          </header>
+          <div class="rag-list" id="ragContainer"></div>
+        </section>
+
+        <!-- анализ DeepSeek -->
+        <section class="sheet">
+          <header class="card-head">
+            <h2><span class="card-glyph">¶</span> Анализ DeepSeek</h2>
+            <span class="ai-status" id="aiStatus"></span>
+          </header>
+          <div class="reasoning" id="reasoningBlock">
+            <button type="button" class="reasoning-head" id="reasoningHead">
+              <i class="fas fa-feather"></i>
+              <span class="reasoning-label">Ход рассуждения модели</span>
+              <i class="fas fa-chevron-down reasoning-arrow"></i>
+            </button>
+            <div class="reasoning-body" id="reasoningBody"></div>
+          </div>
+        </section>
+
+        <!-- заключение -->
+        <section class="sheet score-bar" id="scoreBar">
+          <div class="score-info">
+            <span class="score-label">Заключение экспертизы</span>
+            <span class="score-badge" id="scoreBadge"></span>
+          </div>
+          <div class="score-track"><div class="score-fill" id="scoreFill"></div></div>
+          <p class="score-verdict" id="verdictText"></p>
+        </section>
+
+        <!-- соответствие обращению -->
+        <section class="sheet hidden" id="coverageCard">
+          <header class="card-head">
+            <h2><span class="card-glyph">✓</span> Соответствие обращению</h2>
+            <span class="card-hint">все ли вопросы гражданина закрыты</span>
+          </header>
+          <div id="coverageContainer"></div>
+        </section>
+
+        <!-- замечания -->
+        <section class="sheet" id="errorsCard">
+          <header class="card-head">
+            <h2><span class="card-glyph">!</span> Замечания эксперта</h2>
+          </header>
+          <div id="errorsContainer"></div>
+        </section>
+
+        <!-- выверенный текст -->
+        <section class="sheet" id="reviewCard">
+          <header class="card-head">
+            <h2><span class="card-glyph">±</span> Выверенный текст</h2>
+            <span class="card-hint">нажмите на правку, чтобы принять или отклонить её</span>
+          </header>
+          <div class="review-grid">
+            <div class="review-col">
+              <div class="review-col-head">Исходная редакция</div>
+              <div class="diff-box" id="originalDisplay"></div>
+            </div>
+            <div class="review-col">
+              <div class="review-col-head">Правки DeepSeek — отметьте нужные</div>
+              <div class="diff-box" id="diffDisplay"></div>
+            </div>
+          </div>
+          <div class="review-controls hidden" id="reviewControls">
+            <span class="review-count" id="reviewCount"></span>
+            <div class="review-controls-btns">
+              <button class="btn btn-line btn-sm" id="acceptAllBtn">
+                <i class="fas fa-check-double"></i> Принять все
+              </button>
+              <button class="btn btn-line btn-sm" id="rejectAllBtn">
+                <i class="fas fa-rotate-left"></i> Отклонить все
+              </button>
+            </div>
+          </div>
+          <div class="review-result">
+            <div class="review-col-head">Итоговый текст · применённые правки</div>
+            <div class="diff-box" id="resultDisplay"></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost" id="saveBtn"><i class="fas fa-download"></i> Сохранить лог</button>
+            <button class="btn btn-ghost" id="copyBtn"><i class="fas fa-copy"></i> Скопировать итог</button>
+          </div>
+        </section>
+
+      </div><!-- /results-section -->
+
+      <!-- ── КОНСУЛЬТАНТ ── -->
+      <section class="sheet consult-card">
+        <header class="card-head">
+          <h2><span class="card-glyph">¶</span> Консультант DeepSeek</h2>
+          <span class="ai-status consult-status"><span class="status-dot"></span> RAG по БД НПА</span>
+        </header>
+        <div class="consult-body" id="consultBody"></div>
+        <div class="consult-input-row">
+          <textarea id="consultInput" rows="1" placeholder="Спросите о ФЗ-323, МКБ-10, порядке рассмотрения обращений…"></textarea>
+          <button class="consult-send" id="consultSend" title="Отправить" aria-label="Отправить">
+            <i class="fas fa-arrow-up"></i>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═════ БОКОВАЯ КОЛОНКА ═════ -->
+    <aside class="tool-side">
+
+      <section class="side-card">
+        <header class="side-head"><i class="fas fa-folder-open"></i> Образцы дел</header>
+        <button class="example" data-ex="bad">
+          <span class="ex-badge bad">Некорректный</span>
+          <span class="ex-preview">ФЗ-144 · код I20 · вопрос о сроке без ответа</span>
+        </button>
+        <button class="example" data-ex="good">
+          <span class="ex-badge good">Корректный</span>
+          <span class="ex-preview">ст. 19 ФЗ-323 · код I10 · ст. 6 ФЗ-152</span>
+        </button>
+        <button class="example" data-ex="icd">
+          <span class="ex-badge warn">Ошибка шифра</span>
+          <span class="ex-preview">гипертоническая болезнь · код I11.9</span>
+        </button>
+      </section>
+
+      <section class="side-card">
+        <header class="side-head"><i class="fas fa-book"></i> Указатель НПА</header>
+        <div class="ref-item">
+          <span class="ref-num">ФЗ-323</span>
+          <span class="ref-desc">Об основах охраны здоровья граждан</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">ФЗ-152</span>
+          <span class="ref-desc">О персональных данных</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">ФЗ-59</span>
+          <span class="ref-desc">О порядке рассмотрения обращений</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">№917н</span>
+          <span class="ref-desc">Порядок помощи при гипертонии</span>
+        </div>
+        <div class="ref-item">
+          <span class="ref-num">МКБ-10</span>
+          <span class="ref-desc">I10 — гипертоническая болезнь</span>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <header class="side-head">
+          <i class="fas fa-clock-rotate-left"></i> Журнал проверок
+          <span class="hist-count" id="histCount">0</span>
+        </header>
+        <div id="historyList" class="history-list">
+          <p class="empty-hist">Журнал пуст</p>
+        </div>
+        <button class="btn-clear-hist" id="clearHistBtn"><i class="fas fa-trash-can"></i> Очистить журнал</button>
+      </section>
+
+    </aside>
+
+  </div><!-- /tool-layout -->
+</div><!-- /toolPage -->
+
+<!-- ═══════ TOAST ═══════ -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Node
+**/node_modules/
+
+# Secrets
+**/.env
+
+# macOS zip junk
+__MACOSX/
+.DS_Store
+
+# Logs
+*.log
